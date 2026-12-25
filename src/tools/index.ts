@@ -161,7 +161,7 @@ const conditionSchema = {
     ...["stdout_contains", "stderr_contains"].map((type) => ({ type: "object", properties: { type: { const: type }, value: { type: "string", description: "Literal substring — no regex syntax, so no escaping needed." } }, required: ["type", "value"], additionalProperties: false })),
     { type: "object", properties: {
       type: { const: "json_path_exists" },
-      path: { type: "string", pattern: "^\\$", description: "JSONPath rooted at $; e.g. $.ready or $.items[0].state (bare names like \"ready\" are rejected)" },
+      path: { type: "string", pattern: "^[\\$]", description: "JSONPath rooted at $; e.g. $.ready or $.items[0].state (bare names like \"ready\" are rejected)" },
     }, required: ["type", "path"], additionalProperties: false },
     { type: "object", properties: {
       type: { const: "output_matches" },
